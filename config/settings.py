@@ -1,6 +1,7 @@
 import os
-from dotenv import load_dotenv
 from pathlib import Path
+
+from dotenv import load_dotenv
 
 load_dotenv()
 
@@ -9,21 +10,23 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.getenv("SECRET_KEY")
 
 # API настройки
-CURRENCY_API_URL = os.getenv("CURRENCY_API_URL", "https://api.apilayer.com/exchangerates_data")
+CURRENCY_API_URL = os.getenv(
+    "CURRENCY_API_URL", "https://api.apilayer.com/exchangerates_data"
+)
 CURRENCY_API_KEY = os.getenv("CURRENCY_API_KEY", "Q4OV4XADKoPGuECszmumomP1bCAViCYa")
 
 # Настройки логирования
 LOGGING = {
-    'version': 1,
-    'disable_existing_loggers': False,
-    'handlers': {
-        'console': {
-            'class': 'logging.StreamHandler',
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
         },
     },
-    'root': {
-        'handlers': ['console'],
-        'level': 'DEBUG',
+    "root": {
+        "handlers": ["console"],
+        "level": "DEBUG",
     },
 }
 
@@ -38,7 +41,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    #Приложение current_usd
+    # Приложение current_usd
     "current_usd",
 ]
 
@@ -84,8 +87,8 @@ DATABASES = {
 }
 
 CACHES = {
-    'default': {
-        'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
+    "default": {
+        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
     }
 }
 
