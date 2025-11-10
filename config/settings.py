@@ -8,6 +8,25 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = os.getenv("SECRET_KEY")
 
+# API настройки
+CURRENCY_API_URL = os.getenv("CURRENCY_API_URL", "https://api.apilayer.com/exchangerates_data")
+CURRENCY_API_KEY = os.getenv("CURRENCY_API_KEY", "Q4OV4XADKoPGuECszmumomP1bCAViCYa")
+
+# Настройки логирования
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {
+        'console': {
+            'class': 'logging.StreamHandler',
+        },
+    },
+    'root': {
+        'handlers': ['console'],
+        'level': 'DEBUG',
+    },
+}
+
 DEBUG = True
 
 ALLOWED_HOSTS = []
