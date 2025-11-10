@@ -11,6 +11,6 @@ class CurrencyRate(models.Model):
 
 
     class Meta:
-        ordering = ['_date_added'] # Сортировка по убыванию даты (сначала новые)
+        ordering = ['-date_added'] # Сортировка по убыванию даты (сначала новые)
         verbose_name = 'Курс валюты'
         verbose_name_plural = 'Курсы валюты'
